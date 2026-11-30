@@ -1,92 +1,214 @@
-<template>
-    <div class="fixed top-0 left-0 w-full z-50 bg-bg-surface">
-        <nav class="max-w-7xl mx-auto flex items-center justify-between px-8">
-        <div>
-            <a href="/" class="text-3xl font-bold">
-                <img src="../assets/logo.png" alt="TIKA Digital" width="150"/>
-            </a>
-        </div>
-
-        <!-- Desktop links -->
-        <ul class="hidden md:flex items-center gap-8">
-            <li>
-                <a href="#servicios" class="text-text-secondary relative hover:text-white after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[var(--accent)] after:transition-transform after:duration-300 hover:after:scale-x-100">
-                    Servicios
-                </a>
-            </li>
-            <li>
-                <a href="#proyectos" class="text-text-secondary relative hover:text-white after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[var(--accent)] after:transition-transform after:duration-300 hover:after:scale-x-100">
-                    Proyectos
-                </a>
-            </li>
-            <li>
-                <a href="#trabajo" class="text-text-secondary relative hover:text-white after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[var(--accent)] after:transition-transform after:duration-300 hover:after:scale-x-100">
-                    Trabajo
-                </a>
-            </li>
-            <li>
-                <a href="#contacto" class="text-text-secondary relative hover:text-white after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[var(--accent)] after:transition-transform after:duration-300 hover:after:scale-x-100">
-                    Contacto
-                </a>
-            </li>
-        </ul>
-
-        <!-- CTA (desktop) -->
-        <div class="hidden md:block">
-            <button
-                class="rounded-lg bg-accent px-7 py-2 font-medium text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_var(--accent-glow)]"
-            >
-                Iniciar Proyecto
-            </button>
-        </div>
-
-        <!-- Mobile toggle -->
-        <button
-            @click="open = !open"
-            class="md:hidden p-2 rounded-md text-text-secondary hover:text-white"
-            aria-label="Toggle menu"
-        >
-            <svg v-if="!open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-            <svg v-else xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-        </button>
-    </nav>
-    </div>
-    
-
-    <!-- Mobile menu -->
-    <div v-if="open" class="fixed inset-0 z-40 md:hidden bg-bg-surface pt-20 px-6">
-        <ul class="flex flex-col gap-4">
-            <li>
-                <a href="#inicio" class="block text-text-secondary hover:text-white">Inicio</a>
-            </li>
-            <li>
-                <a href="#servicios" class="block text-text-secondary hover:text-white">Servicios</a>
-            </li>
-            <li>
-                <a href="#proyectos" class="block text-text-secondary hover:text-white">Proyectos</a>
-            </li>
-            <li>
-                <a href="#trabajo" class="block text-text-secondary hover:text-white">Trabajo</a>
-            </li>
-            <li>
-                <a href="#contacto" class="block text-text-secondary hover:text-white">Contacto</a>
-            </li>
-        </ul>
-
-        <div class="mt-4">
-            <button class="w-full rounded-lg bg-accent px-6 py-2 font-medium text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_var(--accent-glow)]">
-                Iniciar Proyecto
-            </button>
-        </div>
-    </div>
-</template>
-
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { Menu, X } from 'lucide-vue-next'
+import { sections, site, type SectionId } from '../data/site'
+import { activeSection } from '../composables/useScrollSpy'
+import { useSectionNav } from '../composables/useSectionNav'
+
+const route = useRoute()
+const goTo = useSectionNav()
 
 const open = ref(false)
+const scrolled = ref(false)
+const toggleBtn = ref<HTMLButtonElement | null>(null)
+const menuPanel = ref<HTMLElement | null>(null)
+
+const current = computed(() => (route.name === 'project' ? 'proyectos' : activeSection.value))
+
+function navigate(id: SectionId) {
+  open.value = false
+  goTo(id)
+}
+
+let frame = 0
+const onScroll = () => {
+  if (frame) return
+  frame = requestAnimationFrame(() => {
+    frame = 0
+    scrolled.value = window.scrollY > 8
+  })
+}
+
+const onKey = (e: KeyboardEvent) => {
+  if (e.key === 'Escape' && open.value) {
+    open.value = false
+    toggleBtn.value?.focus()
+  }
+}
+
+watch(open, async (isOpen) => {
+  document.documentElement.style.overflow = isOpen ? 'hidden' : ''
+  if (isOpen) {
+    await nextTick()
+    menuPanel.value?.querySelector<HTMLElement>('a')?.focus()
+  }
+})
+
+watch(() => route.path, () => (open.value = false))
+
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('keydown', onKey)
+})
+
+onBeforeUnmount(() => {
+  cancelAnimationFrame(frame)
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('keydown', onKey)
+  document.documentElement.style.overflow = ''
+})
 </script>
+
+<template>
+  <header
+    class="site-nav fixed inset-x-0 top-0 z-50 h-16 border-b transition-[background-color,border-color] duration-200"
+    :class="scrolled || open ? 'border-line bg-paper/90 backdrop-blur-md' : 'border-transparent bg-paper'"
+  >
+    <nav class="mx-auto flex h-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Principal">
+      <a href="/" class="wordmark" @click.prevent="navigate('inicio')">
+        TIKA<span class="wordmark-sub">Digital</span>
+      </a>
+
+      <ul class="hidden items-center gap-1 md:flex">
+        <li v-for="s in sections" :key="s.id">
+          <a
+            :href="`/#${s.id}`"
+            class="nav-link"
+            :aria-current="current === s.id ? 'location' : undefined"
+            @click.prevent="navigate(s.id)"
+          >
+            {{ s.label }}
+          </a>
+        </li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <a
+          :href="site.whatsapp"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary hidden !min-h-10 !px-4 text-sm md:inline-flex"
+        >
+          Escríbenos
+        </a>
+
+        <button
+          ref="toggleBtn"
+          type="button"
+          class="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-md text-ink md:hidden"
+          :aria-expanded="open"
+          aria-controls="menu-movil"
+          :aria-label="open ? 'Cerrar menú' : 'Abrir menú'"
+          @click="open = !open"
+        >
+          <X v-if="open" :size="22" aria-hidden="true" />
+          <Menu v-else :size="22" aria-hidden="true" />
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <Transition name="menu">
+    <div
+      v-if="open"
+      id="menu-movil"
+      ref="menuPanel"
+      class="fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col overflow-y-auto bg-paper px-4 pb-8 sm:px-6 md:hidden"
+    >
+      <ul class="mt-2">
+        <li v-for="s in sections" :key="s.id" class="border-b border-line">
+          <a
+            :href="`/#${s.id}`"
+            class="type-heading block py-5 text-3xl"
+            :class="current === s.id ? 'text-accent' : 'text-ink'"
+            :aria-current="current === s.id ? 'location' : undefined"
+            @click.prevent="navigate(s.id)"
+          >
+            {{ s.label }}
+          </a>
+        </li>
+      </ul>
+
+      <div class="mt-auto pt-10">
+        <a :href="site.whatsapp" target="_blank" rel="noopener noreferrer" class="btn btn-primary w-full">
+          Escríbenos por WhatsApp
+        </a>
+        <a :href="`mailto:${site.email}`" class="mt-4 block text-center text-muted">{{ site.email }}</a>
+      </div>
+    </div>
+  </Transition>
+</template>
+
+<style scoped>
+.site-nav {
+  view-transition-name: site-nav;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-stretch: 125%;
+  font-weight: 760;
+  font-size: 1.25rem;
+  letter-spacing: 0.01em;
+  color: var(--color-ink);
+}
+
+.wordmark-sub {
+  font-stretch: 100%;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+  color: var(--color-muted);
+}
+
+.nav-link {
+  position: relative;
+  display: block;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.9375rem;
+  font-stretch: 104%;
+  font-weight: 520;
+  color: var(--color-muted);
+  transition: color 160ms ease;
+}
+
+.nav-link:hover {
+  color: var(--color-ink);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.875rem;
+  right: 0.875rem;
+  bottom: 0.125rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transition: transform 240ms var(--ease-out-quint);
+}
+
+.nav-link[aria-current="location"] {
+  color: var(--color-ink);
+}
+
+.nav-link[aria-current="location"]::after {
+  transform: scaleX(1);
+}
+
+.menu-enter-active,
+.menu-leave-active {
+  transition: opacity 180ms ease, transform 220ms var(--ease-out-quint);
+}
+
+.menu-enter-from,
+.menu-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+</style>

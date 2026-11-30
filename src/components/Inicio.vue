@@ -1,34 +1,37 @@
-<template>
-    <section class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 my-50">
-        <article class="my-5  text-center md:text-left">
-            <h1 class="text-3xl sm:text-4xl md:text-6xl lg:text-8xl font-bold leading-tight">
-                Creamos experiencias digitales que
-                <span class="text-accent">transforman</span> negocios.
-            </h1>
-
-            <p class="mt-6 text-base sm:text-lg text-text-secondary max-w-3xl mx-auto md:mx-0">
-                Diseñamos y desarrollamos sitios web de alto rendimiento,
-                aplicaciones web complejas y soluciones digitales a medida
-                que impulsan el crecimiento de tu marca.
-            </p>
-        </article>
-
-        <div class="mt-8 flex flex-col sm:flex-row gap-4 items-center sm:items-start">
-            <a
-                href="#contacto" class="rounded-lg bg-accent px-6 py-3 md:px-7 md:py-4 font-medium text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_var(--accent-glow)] w-full sm:w-auto"
-            >
-                Habla con un experto
-            </a>
-
-            <a
-                href="#proyectos" class="rounded-lg border border-border bg-surface px-6 py-3 md:px-7 md:py-4 font-medium text-text-secondary transition-all duration-300 hover:-translate-y-1 hover:bg-accent/20 hover:border-accent w-full sm:w-auto"
-            >
-                Ver nuestro trabajo
-            </a>
-        </div>
-    </section>
-</template>
-
 <script setup lang="ts">
-// No state required for this component (pure presentational hero)
+import HeroReel from './HeroReel.vue'
+import { site } from '../data/site'
+import { useSectionNav } from '../composables/useSectionNav'
+
+const goTo = useSectionNav()
 </script>
+
+<template>
+  <section id="inicio" class="pt-16">
+    <div class="mx-auto max-w-6xl px-4 pb-6 pt-12 sm:px-6 md:pt-20 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
+        <h1 class="type-display text-[2.625rem] sm:text-6xl lg:col-span-8 lg:text-[4.5rem]">
+          Sitios y aplicaciones web hechos a medida.
+        </h1>
+
+        <div class="lg:col-span-4 lg:pb-2">
+          <p class="type-lead max-w-sm text-muted">
+            Estudio de desarrollo en Arequipa. Del diseño al despliegue, con un solo equipo.
+          </p>
+          <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a :href="site.whatsapp" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Escríbenos por WhatsApp
+            </a>
+            <a href="/#proyectos" class="link-quiet type-ui py-2" @click.prevent="goTo('proyectos')">
+              Ver proyectos
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 md:mt-16">
+        <HeroReel />
+      </div>
+    </div>
+  </section>
+</template>

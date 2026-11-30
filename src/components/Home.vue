@@ -1,21 +1,24 @@
-<template>
-    <div>
-        <Navbar />
-        <Inicio id="inicio"/>
-        <Servicios id="servicios"/>
-        <Proyectos id="proyectos"/>
-        <Trabajo id="trabajo"/>
-        <Contacto id="contacto"/>
-        <Footer />
-    </div>
-</template>
 <script setup lang="ts">
+import { onMounted } from 'vue'
+import Inicio from './Inicio.vue'
+import Proyectos from './Proyectos.vue'
+import Servicios from './Servicios.vue'
+import Proceso from './Proceso.vue'
+import Contacto from './Contacto.vue'
+import { site } from '../data/site'
+import { useScrollSpy } from '../composables/useScrollSpy'
 
-import Navbar from './Navbar.vue'
-import Inicio from './Inicio.vue';
-import Servicios from './Servicios.vue';
-import Trabajo from './Trabajo.vue';
-import Proyectos from './Proyectos.vue';
-import Contacto from './Contacto.vue';
-import Footer from './Footer.vue';
+useScrollSpy(['inicio', 'proyectos', 'servicios', 'proceso', 'contacto'])
+
+onMounted(() => {
+  document.title = `${site.name} — Desarrollo web en Arequipa`
+})
 </script>
+
+<template>
+  <Inicio />
+  <Proyectos />
+  <Servicios />
+  <Proceso />
+  <Contacto />
+</template>

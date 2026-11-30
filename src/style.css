@@ -1,115 +1,206 @@
 @import "tailwindcss";
+
+/*
+  TIKA — paleta "sillar y cielo de Arequipa"
+  paper   #F6F7F5  piedra de sillar, fondo
+  stone   #E8EBE7  superficies y marcos
+  ink     #16202E  basalto, texto y banda de contacto
+  muted   #5B6573  texto secundario (5.5:1 sobre paper)
+  line    #D6DBD6  divisiones
+  accent  #2F45D8  cobalto, solo acciones y estado activo (6.6:1 sobre paper)
+*/
+@theme static {
+  --color-paper: #F6F7F5;
+  --color-stone: #E8EBE7;
+  --color-ink: #16202E;
+  --color-muted: #5B6573;
+  --color-line: #D6DBD6;
+  --color-accent: #2F45D8;
+  --color-accent-deep: #2234B0;
+  --color-basalt-muted: #9AA5B4;
+  --color-basalt-line: #2A3547;
+
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 :root {
-  --bg-primary: #050505;
-  --bg-surface: #0f0f0f;
-  --bg-surface-hover: #1a1a1a;
-  --text-primary: #ffffff;
-  --text-secondary: #a1a1aa;
-  --accent: #FF3B00;
-  --accent-glow: rgba(255, 59, 0, 0.15);
-  --border: rgba(255, 255, 255, 0.08);
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@theme {
-  --color-bg-primary: var(--bg-primary);
-  --color-bg-surface: var(--bg-surface);
-  --color-bg-surface-hover: var(--bg-surface-hover);
-
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-
-  --color-accent: var(--accent);
-  --color-border: var(--border);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-html,
-body,
-#app {
-  min-height: 100%;
-  background-color: var(--bg-primary);
-  color: white;
+  --nav-h: 4rem;
+  --reel-duration: 5200ms;
 }
 
 html {
-    scroll-behavior: smooth;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    font-family: 'Satoshi', sans-serif;
-    line-height: 1.6;
-    overflow-x: hidden;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-feature-settings: "ss01", "tnum" 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
-/* Custom cursor styles */
-@media (hover: hover) and (pointer: fine) {
-  body { cursor: none; }
+::selection {
+  background: var(--color-accent);
+  color: #fff;
 }
 
-.custom-cursor__dot,
-.custom-cursor__ring {
-  position: fixed;
-  left: 0;
-  top: 0;
-  pointer-events: none;
-  transform: translate3d(-50%, -50%, 0);
-  z-index: 10000;
-  will-change: transform, opacity;
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-.custom-cursor__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--accent);
-  box-shadow: 0 0 12px var(--accent-glow);
-  transition: transform 120ms var(--ease-out-expo), background-color 150ms linear;
+.on-basalt :focus-visible {
+  outline-color: var(--color-paper);
 }
 
-.custom-cursor__ring {
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  border: 2px solid var(--accent);
-  background: transparent;
-  box-shadow: 0 0 24px var(--accent-glow);
-  transition: transform 220ms var(--ease-out-expo), opacity 220ms var(--ease-out-expo);
-  opacity: 0.95;
+/* Tipografía: el ancho variable de Archivo es la voz de la marca.
+   Titulares expandidos, cuerpo en ancho normal. */
+.type-display {
+  font-stretch: 118%;
+  font-weight: 620;
+  letter-spacing: -0.028em;
+  line-height: 1.02;
+  text-wrap: balance;
 }
 
-/* Hover/active states applied via JS when entering interactive elements */
-.custom-cursor__ring.is-hover {
-  transform: translate3d(-50%, -50%, 0) scale(1.35);
-  opacity: 1;
-}
-.custom-cursor__dot.is-active {
-  transform: translate3d(-50%, -50%, 0) scale(0.85);
-}
-
-@media (hover: none) {
-  .custom-cursor__dot,
-  .custom-cursor__ring { display: none; }
+.type-heading {
+  font-stretch: 112%;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
 }
 
+.type-title {
+  font-stretch: 108%;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.type-lead {
+  font-size: 1.125rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.type-ui {
+  font-stretch: 104%;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Botones y enlaces en la capa de componentes: así las utilidades de Tailwind
+   (hidden, w-full, márgenes) pueden sobrescribirlos. Los estilos type-* quedan
+   fuera de capa a propósito para que su interlineado gane al de text-*. */
+@layer components {
+  /* Botones */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1.375rem;
+    border-radius: 8px;
+    font-stretch: 104%;
+    font-weight: 600;
+    line-height: 1;
+    transition: background-color 160ms ease, color 160ms ease, transform 120ms ease;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-accent-deep);
+  }
+
+  .btn-light {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .btn-light:hover {
+    background: #fff;
+  }
+
+  .link-quiet {
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 160ms ease, color 160ms ease;
+  }
+
+  .link-quiet:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Las secciones quedan por debajo del menú fijo al saltar con anclas */
+section[id] {
+  scroll-margin-top: var(--nav-h);
+}
+
+/* View Transitions: la captura del proyecto viaja de la tarjeta al detalle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+
+::view-transition-group(project-media) {
+  animation-duration: 460ms;
+  animation-timing-function: var(--ease-out-quint);
+}
+
+::view-transition-old(project-media),
+::view-transition-new(project-media) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+::view-transition-group(site-nav) {
+  animation: none;
+}
+
+.is-filtering [data-vt-card] {
+  view-transition-name: var(--vt-card);
+  view-transition-class: card;
+}
+
+::view-transition-group(*.card) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--ease-out-quint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
