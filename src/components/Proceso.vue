@@ -11,15 +11,15 @@ const pasos = [
 <template>
   <section id="proceso" class="bg-stone py-20 md:py-28">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <h2 class="type-heading text-4xl md:text-5xl">Proceso</h2>
+      <h2 class="type-heading text-[2.25rem] md:text-5xl">Proceso</h2>
 
       <ol class="mt-12 grid gap-y-10 sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-4 lg:gap-x-0">
-        <li v-for="(p, i) in pasos" :key="p.title" class="step relative">
-          <div class="flex items-center">
-            <span class="num step-index">{{ i + 1 }}</span>
+        <li v-for="(p, i) in pasos" :key="p.title" class="relative">
+          <div class="flex items-end">
+            <span class="num step-index" aria-hidden="true">{{ i + 1 }}</span>
             <span v-if="i < pasos.length - 1" class="step-line hidden lg:block" aria-hidden="true"></span>
           </div>
-          <h3 class="type-title mt-5 text-xl lg:pr-8">{{ p.title }}</h3>
+          <h3 class="type-title mt-4 text-[1.3125rem] lg:pr-8">{{ p.title }}</h3>
           <p class="mt-2 text-muted lg:pr-8">{{ p.text }}</p>
         </li>
       </ol>
@@ -29,22 +29,18 @@ const pasos = [
 
 <style scoped>
 .step-index {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  flex-shrink: 0;
-  border: 1.5px solid var(--color-ink);
-  border-radius: 999px;
-  font-stretch: 112%;
+  font-size: 3rem;
+  line-height: 0.8;
   font-weight: 600;
+  font-variation-settings: "SHRP" 100;
+  letter-spacing: -0.04em;
+  color: var(--accent);
 }
 
 .step-line {
-  height: 1.5px;
+  height: 1px;
   flex: 1;
-  margin: 0 0.75rem;
-  background: #bfc6c0;
+  margin: 0 1.25rem 0.25rem;
+  background: var(--line-strong);
 }
 </style>

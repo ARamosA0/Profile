@@ -21,6 +21,11 @@ import tradevault1 from '../assets/projects/tradevault-1.webp'
 import tradevault1Sm from '../assets/projects/tradevault-1-sm.webp'
 import tradevault2 from '../assets/projects/tradevault-2.webp'
 import tradevault3 from '../assets/projects/tradevault-3.webp'
+import nimbra1 from '../assets/projects/nimbra-1.webp'
+import nimbra1Sm from '../assets/projects/nimbra-1-sm.webp'
+import nimbra2 from '../assets/projects/nimbra-2.webp'
+import nimbra3 from '../assets/projects/nimbra-3.webp'
+import nimbra4 from '../assets/projects/nimbra-4.webp'
 
 export type ProjectType = 'Sitio web' | 'Aplicación web'
 
@@ -122,6 +127,19 @@ export const projects: Project[] = [
     role: 'Arquitectura y frontend',
     technologies: ['React', 'REST APIs', 'Node.js', 'Express'],
     external: 'https://consultoresdga.com/',
+  },
+  {
+    slug: 'nimbra-landing',
+    title: 'NIMBRA',
+    tipo: 'Sitio web',
+    hero: nimbra1,
+    thumb: nimbra1Sm,
+    gallery: [nimbra1, nimbra2, nimbra3, nimbra4],
+    shortDescription: 'Landing del CRM de WhatsApp para negocios de barrio.',
+    longDescription:
+      'Landing pública de NIMBRA, un CRM que conecta el WhatsApp Business de bodegas, zapaterías y tiendas pequeñas del Perú con sus clientes y ventas. Presenta los servicios, los planes con precios en soles leídos del mismo catálogo que usa la app, preguntas frecuentes, contacto por WhatsApp y páginas legales. Se genera como HTML estático, sin JavaScript en el navegador, para cargar rápido y posicionarse bien en buscadores.',
+    role: 'Producto, diseño y desarrollo frontend',
+    technologies: ['React', 'TypeScript', 'Tailwind', 'Vite', 'Nginx'],
   },
 ]
 

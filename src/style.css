@@ -1,91 +1,154 @@
 @import "tailwindcss";
 
 /*
-  TIKA — paleta "sillar y cielo de Arequipa"
-  paper   #F6F7F5  piedra de sillar, fondo
-  stone   #E8EBE7  superficies y marcos
-  ink     #16202E  basalto, texto y banda de contacto
-  muted   #5B6573  texto secundario (5.5:1 sobre paper)
-  line    #D6DBD6  divisiones
-  accent  #2F45D8  cobalto, solo acciones y estado activo (6.6:1 sobre paper)
+  TIKA — escala de grises neutros, sin tinte.
+  Claro:  página #F4F4F4, marcos y paneles blancos, tinta #1A1A1A.
+  Oscuro: página #161616, paneles un paso más claros, tinta #EDEDED.
+  No hay color de acento: las acciones usan la tinta. Cada sección cambia
+  de gris, y ese cambio de tono marca dónde empieza la siguiente.
+  "Pared" es la banda carbón del inicio y del contacto.
 */
-@theme static {
-  --color-paper: #F6F7F5;
-  --color-stone: #E8EBE7;
-  --color-ink: #16202E;
-  --color-muted: #5B6573;
-  --color-line: #D6DBD6;
-  --color-accent: #2F45D8;
-  --color-accent-deep: #2234B0;
-  --color-basalt-muted: #9AA5B4;
-  --color-basalt-line: #2A3547;
-
-  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
-
-  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 :root {
+  color-scheme: light;
+  --paper: #f4f4f4;
+  --surface: #ffffff;
+  --stone: #eaeaea;
+  --ink: #1a1a1a;
+  --muted: #636363;
+  --line: #dcdcdc;
+  --line-strong: #b4b4b4;
+  --accent: #1a1a1a;
+  --accent-deep: #3a3a3a;
+  --on-accent: #f4f4f4;
+  --wall: #1e1e1e;
+  --wall-ink: #f4f4f4;
+  --wall-muted: #a8a8a8;
+  --wall-line: rgb(255 255 255 / 0.14);
+
   --nav-h: 4rem;
   --reel-duration: 5200ms;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #161616;
+  --surface: #1e1e1e;
+  --stone: #212121;
+  --ink: #ededed;
+  --muted: #9c9c9c;
+  --line: #2c2c2c;
+  --line-strong: #474747;
+  --accent: #ededed;
+  --accent-deep: #ffffff;
+  --on-accent: #161616;
+  --wall: #242424;
+  --wall-ink: #ededed;
+  --wall-muted: #a0a0a0;
+  --wall-line: rgb(255 255 255 / 0.12);
+}
+
+/* Sin JavaScript, sigue la preferencia del sistema */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #161616;
+    --surface: #1e1e1e;
+    --stone: #212121;
+    --ink: #ededed;
+    --muted: #9c9c9c;
+    --line: #2c2c2c;
+    --line-strong: #474747;
+    --accent: #ededed;
+    --accent-deep: #ffffff;
+    --on-accent: #161616;
+    --wall: #242424;
+    --wall-ink: #ededed;
+    --wall-muted: #a0a0a0;
+    --wall-line: rgb(255 255 255 / 0.12);
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-stone: var(--stone);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-wall: var(--wall);
+  --color-wall-ink: var(--wall-ink);
+  --color-wall-muted: var(--wall-muted);
+  --color-wall-line: var(--wall-line);
+
+  --font-sans: "Geologica", ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 html {
-  background-color: var(--color-paper);
-  color: var(--color-ink);
+  background-color: var(--paper);
+  color: var(--ink);
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background-color: var(--color-paper);
-  color: var(--color-ink);
+  background-color: var(--paper);
+  color: var(--ink);
   font-family: var(--font-sans);
   font-size: 1rem;
+  font-weight: 380;
   line-height: 1.6;
-  font-feature-settings: "ss01", "tnum" 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-.on-basalt :focus-visible {
-  outline-color: var(--color-paper);
+.on-wall :focus-visible {
+  outline-color: var(--wall-ink);
 }
 
-/* Tipografía: el ancho variable de Archivo es la voz de la marca.
-   Titulares expandidos, cuerpo en ancho normal. */
+/*
+  Tipografía: Geologica en una sola familia. El eje de nitidez (SHRP) corta
+  las esquinas de los titulares como piedra tallada; el cuerpo va sin cortes.
+  Escala: 16 · 18 · 21 · 24 · 36 · 48 · 60 · 72.
+*/
 .type-display {
-  font-stretch: 118%;
-  font-weight: 620;
-  letter-spacing: -0.028em;
-  line-height: 1.02;
+  font-weight: 640;
+  font-variation-settings: "SHRP" 100;
+  letter-spacing: -0.035em;
+  line-height: 1;
   text-wrap: balance;
 }
 
 .type-heading {
-  font-stretch: 112%;
   font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  font-variation-settings: "SHRP" 100;
+  letter-spacing: -0.026em;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
 .type-title {
-  font-stretch: 108%;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  font-weight: 560;
+  font-variation-settings: "SHRP" 60;
+  letter-spacing: -0.012em;
+  line-height: 1.25;
 }
 
 .type-lead {
@@ -95,8 +158,7 @@ body {
 }
 
 .type-ui {
-  font-stretch: 104%;
-  font-weight: 550;
+  font-weight: 520;
   letter-spacing: 0;
 }
 
@@ -108,17 +170,15 @@ body {
    (hidden, w-full, márgenes) pueden sobrescribirlos. Los estilos type-* quedan
    fuera de capa a propósito para que su interlineado gane al de text-*. */
 @layer components {
-  /* Botones */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     min-height: 3rem;
-    padding: 0 1.375rem;
-    border-radius: 8px;
-    font-stretch: 104%;
-    font-weight: 600;
+    padding: 0 1.5rem;
+    border-radius: 999px;
+    font-weight: 560;
     line-height: 1;
     transition: background-color 160ms ease, color 160ms ease, transform 120ms ease;
   }
@@ -128,21 +188,22 @@ body {
   }
 
   .btn-primary {
-    background: var(--color-accent);
-    color: #fff;
+    background: var(--accent);
+    color: var(--on-accent);
   }
 
   .btn-primary:hover {
-    background: var(--color-accent-deep);
+    background: var(--accent-deep);
   }
 
-  .btn-light {
-    background: var(--color-paper);
-    color: var(--color-ink);
+  /* Botón sobre la pared carbón: claro con letras oscuras, en ambos modos */
+  .btn-wall {
+    background: var(--wall-ink);
+    color: var(--wall);
   }
 
-  .btn-light:hover {
-    background: #fff;
+  .btn-wall:hover {
+    background: color-mix(in oklab, var(--wall-ink) 82%, var(--wall));
   }
 
   .link-quiet {
@@ -155,6 +216,17 @@ body {
 
   .link-quiet:hover {
     text-decoration-color: currentColor;
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 6px;
+    color: inherit;
+    transition: background-color 160ms ease, color 160ms ease;
   }
 }
 

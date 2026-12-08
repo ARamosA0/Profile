@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, watchEffect } from 'vue'
+import { computed, onBeforeUnmount, onMounted, watchEffect } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
-import { ArrowLeft, ArrowUpRight } from 'lucide-vue-next'
+import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import { displayHost, findProject, projects } from '../data/projects'
 import { site } from '../data/site'
 import {
@@ -16,10 +16,28 @@ const router = useRouter()
 const project = computed(() => findProject(props.slug))
 const host = computed(() => (project.value ? displayHost(project.value) : null))
 const extraImages = computed(() => project.value?.gallery.slice(1) ?? [])
-const nextProject = computed(() => {
-  const i = projects.findIndex((p) => p.slug === props.slug)
-  return i >= 0 ? projects[(i + 1) % projects.length] : null
-})
+const position = computed(() => projects.findIndex((p) => p.slug === props.slug))
+const nextProject = computed(() => (position.value >= 0 ? projects[(position.value + 1) % projects.length] : null))
+const prevProject = computed(() =>
+  position.value >= 0 ? projects[(position.value - 1 + projects.length) % projects.length] : null,
+)
+
+function goToProject(slug: string) {
+  markTransitionSource(slug, 'pager')
+  router.push({ name: 'project', params: { slug } })
+}
+
+// Flechas ← → para recorrer los proyectos, salvo mientras se escribe en un campo
+const onKey = (e: KeyboardEvent) => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+  const target = e.target as HTMLElement
+  if (target.closest('input, textarea, select, [contenteditable]')) return
+  if (e.key === 'ArrowLeft' && prevProject.value) goToProject(prevProject.value.slug)
+  if (e.key === 'ArrowRight' && nextProject.value) goToProject(nextProject.value.slug)
+}
+
+onMounted(() => window.addEventListener('keydown', onKey))
+onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
 watchEffect(() => {
   document.title = project.value ? `${project.value.title} — ${site.name}` : `Proyecto no encontrado — ${site.name}`
@@ -43,23 +61,49 @@ function backToProjects(event: MouseEvent, navigate: (e?: MouseEvent) => unknown
 <template>
   <article v-if="project" class="pt-16">
     <div class="mx-auto max-w-6xl px-4 pt-8 sm:px-6 md:pt-12 lg:px-8">
-      <RouterLink v-slot="{ href, navigate }" :to="{ name: 'home', hash: '#proyectos' }" custom>
-        <a
-          :href="href"
-          class="-ml-1 inline-flex items-center gap-2 rounded-md px-1 py-2 text-muted transition-colors hover:text-ink"
-          @click="backToProjects($event, navigate)"
-        >
-          <ArrowLeft :size="18" aria-hidden="true" />
-          Proyectos
-        </a>
-      </RouterLink>
+      <nav aria-label="Proyectos" class="flex items-center justify-between gap-4">
+        <RouterLink v-slot="{ href, navigate }" :to="{ name: 'home', hash: '#proyectos' }" custom>
+          <a
+            :href="href"
+            class="-ml-1 inline-flex items-center gap-2 rounded-md px-1 py-2 text-muted transition-colors hover:text-ink"
+            @click="backToProjects($event, navigate)"
+          >
+            <ArrowLeft :size="18" aria-hidden="true" />
+            Todos los proyectos
+          </a>
+        </RouterLink>
+
+        <div v-if="prevProject && nextProject" class="flex items-center gap-1">
+          <span class="num mr-2 text-sm text-muted">{{ position + 1 }} de {{ projects.length }}</span>
+          <RouterLink
+            :to="{ name: 'project', params: { slug: prevProject.slug } }"
+            class="pager-btn"
+            :aria-label="`Proyecto anterior: ${prevProject.title}`"
+            :title="`${prevProject.title} (tecla ←)`"
+            aria-keyshortcuts="ArrowLeft"
+            @click="markTransitionSource(prevProject.slug, 'pager')"
+          >
+            <ChevronLeft :size="20" aria-hidden="true" />
+          </RouterLink>
+          <RouterLink
+            :to="{ name: 'project', params: { slug: nextProject.slug } }"
+            class="pager-btn"
+            :aria-label="`Proyecto siguiente: ${nextProject.title}`"
+            :title="`${nextProject.title} (tecla →)`"
+            aria-keyshortcuts="ArrowRight"
+            @click="markTransitionSource(nextProject.slug, 'pager')"
+          >
+            <ChevronRight :size="20" aria-hidden="true" />
+          </RouterLink>
+        </div>
+      </nav>
 
       <header class="mt-6 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
         <h1 class="type-display text-5xl md:text-7xl">{{ project.title }}</h1>
         <p class="type-lead text-muted">{{ project.tipo }}</p>
       </header>
 
-      <div class="mt-8 aspect-video overflow-hidden rounded-xl border border-line bg-stone md:mt-12">
+      <div class="mt-8 aspect-video overflow-hidden rounded-lg border border-line bg-stone md:mt-12">
         <img
           :key="project.slug"
           :src="project.hero"
@@ -111,7 +155,7 @@ function backToProjects(event: MouseEvent, navigate: (e?: MouseEvent) => unknown
         <div
           v-for="(img, i) in extraImages"
           :key="img"
-          class="aspect-video overflow-hidden rounded-xl border border-line bg-stone"
+          class="aspect-video overflow-hidden rounded-lg border border-line bg-stone"
           :class="{ 'md:col-span-2': extraImages.length % 2 === 1 && i === 0 }"
         >
           <img
@@ -162,11 +206,28 @@ function backToProjects(event: MouseEvent, navigate: (e?: MouseEvent) => unknown
 </template>
 
 <style scoped>
+.pager-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.pager-btn:hover {
+  background: var(--stone);
+  border-color: var(--line-strong);
+}
+
 .next-title {
   transition: color 200ms ease;
 }
 
 .next-link:hover .next-title {
-  color: var(--color-accent);
+  color: var(--accent);
 }
 </style>

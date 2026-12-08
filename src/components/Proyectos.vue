@@ -40,7 +40,7 @@ async function setFilter(key: Filter) {
   <section id="proyectos" class="py-20 md:py-28">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
-        <h2 class="type-heading text-4xl md:text-5xl">Proyectos</h2>
+        <h2 class="type-heading text-[2.25rem] md:text-5xl">Proyectos</h2>
 
         <div class="flex flex-wrap gap-1" role="group" aria-label="Filtrar proyectos">
           <button
@@ -77,22 +77,23 @@ async function setFilter(key: Filter) {
   padding: 0 0.875rem;
   border-radius: 999px;
   font-size: 0.9375rem;
-  font-stretch: 104%;
-  font-weight: 520;
-  color: var(--color-muted);
+  font-weight: 480;
+  color: var(--muted);
   transition: background-color 160ms ease, color 160ms ease;
 }
 
 .filter-btn:hover {
-  color: var(--color-ink);
+  color: var(--ink);
+  background: var(--stone);
 }
 
 .filter-btn[aria-pressed="true"] {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .filter-btn[aria-pressed="true"] .text-muted {
-  color: var(--color-basalt-muted);
+  color: inherit;
+  opacity: 0.7;
 }
 </style>

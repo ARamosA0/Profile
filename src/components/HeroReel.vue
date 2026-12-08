@@ -79,13 +79,8 @@ onBeforeUnmount(() => {
         :aria-label="`Ver el proyecto ${active.title}`"
         @click="markTransitionSource(active.slug, 'reel'); navigate($event)"
       >
-        <div class="flex h-10 items-center gap-3 border-b border-line bg-stone px-4">
-          <span class="flex gap-1.5" aria-hidden="true">
-            <span class="h-2.5 w-2.5 rounded-full bg-line"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-line"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-line"></span>
-          </span>
-          <span class="flex h-6 min-w-0 flex-1 items-center gap-2 rounded-md bg-paper px-3 text-[0.8125rem] text-muted sm:max-w-xs">
+        <div class="flex h-10 items-center gap-3 border-b border-line bg-stone px-3">
+          <span class="flex h-6 min-w-0 flex-1 items-center gap-2 rounded bg-paper px-3 text-[0.8125rem] text-muted sm:max-w-xs">
             <Lock v-if="active.external" :size="12" aria-hidden="true" class="shrink-0" />
             <AppWindow v-else :size="12" aria-hidden="true" class="shrink-0" />
             <Transition name="url" mode="out-in">
@@ -162,15 +157,14 @@ onBeforeUnmount(() => {
 <style scoped>
 .reel-frame {
   overflow: hidden;
-  border: 1px solid var(--color-line);
-  border-radius: 12px;
-  background: var(--color-paper);
-  box-shadow: 0 1px 0 rgb(22 32 46 / 0.04), 0 24px 48px -28px rgb(22 32 46 / 0.35);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
   transition: border-color 200ms ease;
 }
 
 .reel-frame:hover {
-  border-color: #b9c0ba;
+  border-color: var(--line-strong);
 }
 
 .reel-slide {
@@ -196,17 +190,17 @@ onBeforeUnmount(() => {
   height: 3px;
   overflow: hidden;
   border-radius: 3px;
-  background: var(--color-line);
+  background: var(--line);
 }
 
 .reel-seg:hover .reel-track {
-  background: #b9c0ba;
+  background: var(--line-strong);
 }
 
 .reel-fill {
   position: absolute;
   inset: 0;
-  background: var(--color-ink);
+  background: var(--accent);
 }
 
 .reel-fill.is-timed {

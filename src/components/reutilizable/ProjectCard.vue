@@ -49,11 +49,11 @@ defineProps<{ project: Project }>()
 }
 
 .card:hover .card-media {
-  border-color: #b9c0ba;
+  border-color: var(--line-strong);
 }
 
 .card:hover .card-title,
 .card:focus-visible .card-title {
-  text-decoration-color: var(--color-accent);
+  text-decoration-color: var(--accent);
 }
 </style>
