@@ -3,15 +3,15 @@ import { onMounted } from 'vue'
 import Inicio from './Inicio.vue'
 import Proyectos from './Proyectos.vue'
 import Servicios from './Servicios.vue'
-import Proceso from './Proceso.vue'
+import Trayectoria from './Trayectoria.vue'
 import Contacto from './Contacto.vue'
 import { site } from '../data/site'
 import { useScrollSpy } from '../composables/useScrollSpy'
 
-useScrollSpy(['inicio', 'proyectos', 'servicios', 'proceso', 'contacto'])
+useScrollSpy(['inicio', 'proyectos', 'servicios', 'trayectoria', 'contacto'])
 
 onMounted(() => {
-  document.title = `${site.name} — Desarrollo web en Arequipa`
+  document.title = `${site.name} — ${site.role} | ${site.specialty}`
 })
 </script>
 
@@ -19,6 +19,6 @@ onMounted(() => {
   <Inicio />
   <Proyectos />
   <Servicios />
-  <Proceso />
+  <Trayectoria />
   <Contacto />
 </template>

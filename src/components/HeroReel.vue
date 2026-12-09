@@ -79,8 +79,11 @@ onBeforeUnmount(() => {
         :aria-label="`Ver el proyecto ${active.title}`"
         @click="markTransitionSource(active.slug, 'reel'); navigate($event)"
       >
-        <div class="flex h-10 items-center gap-3 border-b border-line bg-stone px-3">
-          <span class="flex h-6 min-w-0 flex-1 items-center gap-2 rounded bg-paper px-3 text-[0.8125rem] text-muted sm:max-w-xs">
+        <div class="reel-bar flex h-10 items-center gap-3 px-3.5">
+          <span class="flex shrink-0 gap-1.5" aria-hidden="true">
+            <span class="reel-dot"></span><span class="reel-dot"></span><span class="reel-dot"></span>
+          </span>
+          <span class="mx-auto flex h-6 min-w-0 flex-1 items-center justify-center gap-2 rounded-md bg-bg px-3 text-[0.8125rem] text-subtle sm:max-w-xs">
             <Lock v-if="active.external" :size="12" aria-hidden="true" class="shrink-0" />
             <AppWindow v-else :size="12" aria-hidden="true" class="shrink-0" />
             <Transition name="url" mode="out-in">
@@ -89,13 +92,13 @@ onBeforeUnmount(() => {
           </span>
         </div>
 
-        <div class="relative aspect-video overflow-hidden bg-stone">
+        <div class="relative aspect-video overflow-hidden bg-surface">
           <img
             v-for="(p, i) in projects"
             :key="p.slug"
             :src="p.thumb"
             :srcset="`${p.thumb} 960w, ${p.hero} 1920w`"
-            sizes="(min-width: 1152px) 1088px, 100vw"
+            sizes="(min-width: 1152px) 520px, 100vw"
             :alt="i === index ? `Captura de ${p.title}` : ''"
             :aria-hidden="i !== index"
             width="1920"
@@ -113,8 +116,8 @@ onBeforeUnmount(() => {
 
     <div class="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
       <p class="min-w-0" :aria-live="running ? 'off' : 'polite'" aria-atomic="true">
-        <span class="type-title text-lg">{{ active.title }}</span>
-        <span class="ml-3 text-muted">{{ active.tipo }}</span>
+        <span class="type-title text-[1.0625rem]">{{ active.title }}</span>
+        <span class="ml-2.5 text-[0.9375rem] text-subtle">{{ active.tipo }}</span>
       </p>
 
       <div class="flex items-center gap-1">
@@ -142,7 +145,7 @@ onBeforeUnmount(() => {
         <button
           v-if="!reduced"
           type="button"
-          class="ml-2 inline-flex h-8 w-8 items-center justify-center rounded-md text-muted transition-colors hover:bg-stone hover:text-ink"
+          class="ml-2 inline-flex h-8 w-8 items-center justify-center rounded-md text-subtle transition-colors hover:bg-tag hover:text-ink"
           :aria-label="userPaused ? 'Reanudar carrusel' : 'Pausar carrusel'"
           @click="userPaused = !userPaused"
         >
@@ -157,14 +160,27 @@ onBeforeUnmount(() => {
 <style scoped>
 .reel-frame {
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
-  transition: border-color 200ms ease;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shadow-lg);
+  transition: box-shadow 220ms ease, transform 220ms var(--ease-out-quint);
 }
 
 .reel-frame:hover {
-  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.reel-bar {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.reel-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  background: var(--line-strong);
 }
 
 .reel-slide {
@@ -186,7 +202,7 @@ onBeforeUnmount(() => {
 .reel-track {
   position: relative;
   display: block;
-  width: 1.75rem;
+  width: 1.5rem;
   height: 3px;
   overflow: hidden;
   border-radius: 3px;

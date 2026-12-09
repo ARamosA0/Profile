@@ -1,29 +1,56 @@
 @import "tailwindcss";
 
 /*
-  TIKA — escala de grises neutros, sin tinte.
-  Claro:  página #F4F4F4, marcos y paneles blancos, tinta #1A1A1A.
-  Oscuro: página #161616, paneles un paso más claros, tinta #EDEDED.
-  No hay color de acento: las acciones usan la tinta. Cada sección cambia
-  de gris, y ese cambio de tono marca dónde empieza la siguiente.
-  "Pared" es la banda carbón del inicio y del contacto.
+  Aldo.DEV — portafolio de desarrollador, estilo estándar bien hecho.
+  Claro:  fondo blanco, bandas slate-50, tinta slate-900, acento azul.
+  Oscuro: azul marino profundo, tarjetas un paso más claras, acento azul claro.
+  El verde de WhatsApp se usa solo en las acciones de WhatsApp.
 */
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   color-scheme: light;
-  --paper: #f4f4f4;
-  --surface: #ffffff;
-  --stone: #eaeaea;
-  --ink: #1a1a1a;
-  --muted: #636363;
-  --line: #dcdcdc;
-  --line-strong: #b4b4b4;
-  --accent: #1a1a1a;
-  --accent-deep: #3a3a3a;
-  --on-accent: #f4f4f4;
-  --wall: #1e1e1e;
-  --wall-ink: #f4f4f4;
-  --wall-muted: #a8a8a8;
-  --wall-line: rgb(255 255 255 / 0.14);
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --on-accent: #ffffff;
+  --tag: #f1f5f9;
+  --tag-ink: #334155;
+  --panel: #0f172a;
+  --panel-ink: #f8fafc;
+  --panel-muted: #cbd5e1;
+  --wa: #25d366;
+  --wa-hover: #1fc05c;
+  --on-wa: #052e16;
+  --card-border: transparent;
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05);
+  --shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -10px rgb(15 23 42 / 0.16);
+  --shadow-lg: 0 2px 6px rgb(15 23 42 / 0.05), 0 24px 48px -16px rgb(15 23 42 / 0.26);
 
   --nav-h: 4rem;
   --reel-duration: 5200ms;
@@ -31,59 +58,80 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #161616;
-  --surface: #1e1e1e;
-  --stone: #212121;
-  --ink: #ededed;
-  --muted: #9c9c9c;
-  --line: #2c2c2c;
-  --line-strong: #474747;
-  --accent: #ededed;
-  --accent-deep: #ffffff;
-  --on-accent: #161616;
-  --wall: #242424;
-  --wall-ink: #ededed;
-  --wall-muted: #a0a0a0;
-  --wall-line: rgb(255 255 255 / 0.12);
+  --bg: #0a0f1c;
+  --surface: #0d1424;
+  --card: #121b2e;
+  --ink: #e2e8f0;
+  --muted: #a3b0c2;
+  --subtle: #8e9bb0;
+  --line: #1e293b;
+  --line-strong: #334155;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-soft: #15233f;
+  --on-accent: #0a0f1c;
+  --tag: #1a2438;
+  --tag-ink: #cbd5e1;
+  --panel: #121b2e;
+  --panel-ink: #f1f5f9;
+  --panel-muted: #a3b0c2;
+  --wa: #25d366;
+  --wa-hover: #3ddc78;
+  --on-wa: #052e16;
+  --card-border: #1e293b;
+  --shadow-sm: none;
+  --shadow: 0 10px 30px -14px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 24px 56px -20px rgb(0 0 0 / 0.75);
 }
 
 /* Sin JavaScript, sigue la preferencia del sistema */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #161616;
-    --surface: #1e1e1e;
-    --stone: #212121;
-    --ink: #ededed;
-    --muted: #9c9c9c;
-    --line: #2c2c2c;
-    --line-strong: #474747;
-    --accent: #ededed;
-    --accent-deep: #ffffff;
-    --on-accent: #161616;
-    --wall: #242424;
-    --wall-ink: #ededed;
-    --wall-muted: #a0a0a0;
-    --wall-line: rgb(255 255 255 / 0.12);
+    --bg: #0a0f1c;
+    --surface: #0d1424;
+    --card: #121b2e;
+    --ink: #e2e8f0;
+    --muted: #a3b0c2;
+    --subtle: #8e9bb0;
+    --line: #1e293b;
+    --line-strong: #334155;
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
+    --accent-soft: #15233f;
+    --on-accent: #0a0f1c;
+    --tag: #1a2438;
+    --tag-ink: #cbd5e1;
+    --panel: #121b2e;
+    --panel-ink: #f1f5f9;
+    --panel-muted: #a3b0c2;
+    --wa-hover: #3ddc78;
+    --card-border: #1e293b;
+    --shadow-sm: none;
+    --shadow: 0 10px 30px -14px rgb(0 0 0 / 0.6);
+    --shadow-lg: 0 24px 56px -20px rgb(0 0 0 / 0.75);
   }
 }
 
 @theme inline {
-  --color-paper: var(--paper);
+  --color-bg: var(--bg);
   --color-surface: var(--surface);
-  --color-stone: var(--stone);
+  --color-card: var(--card);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
-  --color-wall: var(--wall);
-  --color-wall-ink: var(--wall-ink);
-  --color-wall-muted: var(--wall-muted);
-  --color-wall-line: var(--wall-line);
+  --color-panel: var(--panel);
+  --color-panel-ink: var(--panel-ink);
+  --color-panel-muted: var(--panel-muted);
+  --color-wa: var(--wa);
+  --color-on-wa: var(--on-wa);
 
-  --font-sans: "Geologica", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
 }
 
 @theme {
@@ -91,75 +139,67 @@
 }
 
 html {
-  background-color: var(--paper);
+  background-color: var(--bg);
   color: var(--ink);
   -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--line-strong) var(--bg);
 }
 
 body {
-  background-color: var(--paper);
+  background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 1rem;
-  font-weight: 380;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  caret-color: var(--accent);
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: color-mix(in oklab, var(--accent) 24%, transparent);
+  color: var(--ink);
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
-.on-wall :focus-visible {
-  outline-color: var(--wall-ink);
+.on-panel :focus-visible {
+  outline-color: var(--panel-ink);
 }
 
 /*
-  Tipografía: Geologica en una sola familia. El eje de nitidez (SHRP) corta
-  las esquinas de los titulares como piedra tallada; el cuerpo va sin cortes.
-  Escala: 16 · 18 · 21 · 24 · 36 · 48 · 60 · 72.
+  Tipografía: Hanken Grotesk en una sola familia.
+  Escala: 13 · 15 · 16 · 18 · 20 · 24 · 36 · 56.
 */
 .type-display {
-  font-weight: 640;
-  font-variation-settings: "SHRP" 100;
+  font-weight: 700;
   letter-spacing: -0.035em;
-  line-height: 1;
+  line-height: 1.04;
   text-wrap: balance;
 }
 
 .type-heading {
-  font-weight: 600;
-  font-variation-settings: "SHRP" 100;
-  letter-spacing: -0.026em;
-  line-height: 1.08;
+  font-weight: 650;
+  letter-spacing: -0.028em;
+  line-height: 1.1;
   text-wrap: balance;
 }
 
 .type-title {
-  font-weight: 560;
-  font-variation-settings: "SHRP" 60;
-  letter-spacing: -0.012em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   line-height: 1.25;
 }
 
 .type-lead {
   font-size: 1.125rem;
-  line-height: 1.55;
+  line-height: 1.6;
   text-wrap: pretty;
-}
-
-.type-ui {
-  font-weight: 520;
-  letter-spacing: 0;
 }
 
 .num {
@@ -167,43 +207,99 @@ body {
 }
 
 /* Botones y enlaces en la capa de componentes: así las utilidades de Tailwind
-   (hidden, w-full, márgenes) pueden sobrescribirlos. Los estilos type-* quedan
-   fuera de capa a propósito para que su interlineado gane al de text-*. */
+   (hidden, w-full, márgenes) pueden sobrescribirlos. */
 @layer components {
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 3rem;
-    padding: 0 1.5rem;
-    border-radius: 999px;
-    font-weight: 560;
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    border-radius: 10px;
+    font-size: 0.9375rem;
+    font-weight: 600;
     line-height: 1;
-    transition: background-color 160ms ease, color 160ms ease, transform 120ms ease;
+    white-space: nowrap;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 120ms ease;
   }
 
   .btn:active {
     transform: translateY(1px);
   }
 
+  .btn-lg {
+    min-height: 3.25rem;
+    padding: 0 1.5rem;
+    font-size: 1rem;
+  }
+
+  .btn-sm {
+    min-height: 2.25rem;
+    padding: 0 0.875rem;
+    font-size: 0.875rem;
+    border-radius: 8px;
+  }
+
+  /* La acción principal del sitio: escribir por WhatsApp */
+  .btn-wa {
+    background: var(--wa);
+    color: var(--on-wa);
+    box-shadow: 0 1px 2px rgb(5 46 22 / 0.12), 0 6px 16px -8px rgb(37 211 102 / 0.7);
+  }
+
+  .btn-wa:hover {
+    background: var(--wa-hover);
+  }
+
   .btn-primary {
-    background: var(--accent);
-    color: var(--on-accent);
+    background: var(--ink);
+    color: var(--bg);
   }
 
   .btn-primary:hover {
-    background: var(--accent-deep);
+    background: color-mix(in oklab, var(--ink) 86%, var(--bg));
   }
 
-  /* Botón sobre la pared carbón: claro con letras oscuras, en ambos modos */
-  .btn-wall {
-    background: var(--wall-ink);
-    color: var(--wall);
+  .btn-outline {
+    border: 1px solid var(--line-strong);
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
   }
 
-  .btn-wall:hover {
-    background: color-mix(in oklab, var(--wall-ink) 82%, var(--wall));
+  .btn-outline:hover {
+    border-color: var(--subtle);
+    background: var(--surface);
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    padding: 0 0.625rem;
+    border-radius: 999px;
+    background: var(--tag);
+    color: var(--tag-ink);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .link {
+    color: var(--accent);
+    font-weight: 500;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: color-mix(in oklab, var(--accent) 35%, transparent);
+    transition: text-decoration-color 160ms ease, color 160ms ease;
+  }
+
+  .link:hover {
+    color: var(--accent-hover);
+    text-decoration-color: currentColor;
   }
 
   .link-quiet {
@@ -222,11 +318,26 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 6px;
-    color: inherit;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 8px;
+    color: var(--muted);
     transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .icon-btn:hover {
+    background: var(--tag);
+    color: var(--ink);
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .section-title {
+      font-size: 2.5rem;
+    }
   }
 }
 
@@ -253,7 +364,8 @@ section[id] {
   object-position: top;
 }
 
-::view-transition-group(site-nav) {
+::view-transition-group(site-nav),
+::view-transition-group(wa-fab) {
   animation: none;
 }
 

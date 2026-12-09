@@ -3,11 +3,11 @@ import { canViewTransition } from './motion'
 
 export type Theme = 'light' | 'dark'
 
-const KEY = 'tika-theme'
+const KEY = 'aldo-theme'
 const media = window.matchMedia('(prefers-color-scheme: dark)')
 
 /** Color de la barra del navegador en móviles, igual al fondo de cada modo */
-const chromeColor: Record<Theme, string> = { light: '#f4f4f4', dark: '#161616' }
+const chromeColor: Record<Theme, string> = { light: '#ffffff', dark: '#0a0f1c' }
 
 function storedTheme(): Theme | null {
   try {

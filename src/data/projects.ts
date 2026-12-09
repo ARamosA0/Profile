@@ -2,8 +2,9 @@ import ghg1 from '../assets/projects/ghg-1.webp'
 import ghg1Sm from '../assets/projects/ghg-1-sm.webp'
 import ghg2 from '../assets/projects/ghg-2.webp'
 import ghg3 from '../assets/projects/ghg-3.webp'
-import gemma1 from '../assets/projects/gemma-1.webp'
-import gemma1Sm from '../assets/projects/gemma-1-sm.webp'
+// Portada recortada al hero: la captura original incluía el borde de la sección siguiente
+import gemma1 from '../assets/projects/gemma-cover.webp'
+import gemma1Sm from '../assets/projects/gemma-cover-sm.webp'
 import gemma2 from '../assets/projects/gemma-2.webp'
 import gemma3 from '../assets/projects/gemma-3.webp'
 import terr1 from '../assets/projects/territorial-1.webp'
@@ -37,6 +38,8 @@ export interface Project {
   hero: string
   /** Misma captura a 960 px, para tarjetas y el carrusel */
   thumb: string
+  /** Proporción real de la captura principal, si no es 16:9 */
+  heroRatio?: string
   gallery: string[]
   shortDescription: string
   longDescription: string
@@ -55,7 +58,7 @@ export const projects: Project[] = [
     gallery: [ghg1, ghg2, ghg3],
     shortDescription: 'Landing corporativa enfocada en conversión.',
     longDescription:
-      'Diseñamos y desarrollamos una landing enfocada en conversión, con optimización de rendimiento, animaciones sutiles y un flujo claro para captar clientes potenciales.',
+      'Diseñé y desarrollé una landing enfocada en conversión, con optimización de rendimiento, animaciones sutiles y un flujo claro para captar clientes potenciales.',
     role: 'Diseño y desarrollo full stack',
     technologies: ['Astro', 'Tailwind', 'Strapi'],
     external: 'https://ghg.com.pe/',
@@ -66,6 +69,7 @@ export const projects: Project[] = [
     tipo: 'Aplicación web',
     hero: transport1,
     thumb: transport1Sm,
+    heroRatio: '1440 / 903',
     gallery: [transport1, transport2, transport3],
     shortDescription: 'Venta de pasajes y control de caja para transporte interprovincial.',
     longDescription:
@@ -79,6 +83,7 @@ export const projects: Project[] = [
     tipo: 'Sitio web',
     hero: gemma1,
     thumb: gemma1Sm,
+    heroRatio: '16 / 10',
     gallery: [gemma1, gemma2, gemma3],
     shortDescription: 'Landing comercial con narrativa visual de producto.',
     longDescription:

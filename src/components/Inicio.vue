@@ -1,62 +1,51 @@
 <script setup lang="ts">
+import { Clock, MapPin } from 'lucide-vue-next'
 import HeroReel from './HeroReel.vue'
+import BrandIcon from './icons/BrandIcon.vue'
 import { site } from '../data/site'
 import { useSectionNav } from '../composables/useSectionNav'
 
 const goTo = useSectionNav()
+
+const heroStack = ['Go', 'Java', '.NET', 'Python', 'React', 'Vue', 'Docker', 'AWS']
 </script>
 
 <template>
-  <section id="inicio">
-    <!-- La pared carbón: el inicio abre sobre la banda oscura -->
-    <div class="on-wall bg-wall pt-16 text-wall-ink">
-      <div class="mx-auto max-w-6xl px-4 pb-12 pt-12 sm:px-6 md:pb-16 md:pt-20 lg:px-8">
-        <div class="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
-          <h1 class="type-display text-[2.625rem] sm:text-6xl lg:col-span-8 lg:text-[4.5rem]">
-            Sitios web y sistemas a medida, hechos en Arequipa.
-          </h1>
+  <section id="inicio" class="relative">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-10 sm:px-6 md:pt-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-28 lg:pt-20">
+      <div class="lg:col-span-6">
+        <h1 class="type-display text-[2.5rem] sm:text-5xl lg:text-[3.5rem]">
+          Hola, soy <span class="text-accent">Aldo</span>.
+          <span class="mt-1 block text-muted">{{ site.role }}.</span>
+        </h1>
 
-          <div class="lg:col-span-4 lg:pb-2">
-            <p class="type-lead max-w-sm text-wall-muted">
-              Diseñamos, programamos y publicamos tu proyecto con un solo equipo.
-            </p>
-            <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <a :href="site.whatsapp" target="_blank" rel="noopener noreferrer" class="btn btn-wall">
-                Escríbenos por WhatsApp
-              </a>
-              <a href="/#proyectos" class="link-quiet type-ui py-2" @click.prevent="goTo('proyectos')">
-                Ver proyectos
-              </a>
-            </div>
-          </div>
+        <p class="type-lead mt-6 max-w-[34rem] text-muted">
+          <strong class="font-semibold text-ink">{{ site.specialty }}.</strong>
+          {{ site.pitch }}
+        </p>
+
+        <div id="hero-cta" data-hides-wa class="mt-8 flex flex-wrap items-center gap-3">
+          <a :href="site.whatsapp" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-lg w-full sm:w-auto">
+            <BrandIcon name="whatsapp" :size="20" />
+            Escríbeme por WhatsApp
+            <span class="sr-only">(se abre en otra pestaña)</span>
+          </a>
+          <a href="/#proyectos" class="btn btn-outline btn-lg w-full sm:w-auto" @click.prevent="goTo('proyectos')">Ver proyectos</a>
         </div>
-      </div>
-    </div>
 
-    <!-- El carrusel cuelga del borde de la pared, mitad sobre la banda y mitad sobre la página -->
-    <div class="mx-auto max-w-6xl px-4 pb-6 sm:px-6 lg:px-8">
-      <div class="hang">
+        <ul class="mt-8 flex flex-wrap gap-2" aria-label="Tecnologías principales">
+          <li v-for="t in heroStack" :key="t" class="tag">{{ t }}</li>
+        </ul>
+
+        <p class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.9375rem] text-subtle">
+          <span class="inline-flex items-center gap-1.5"><MapPin :size="16" aria-hidden="true" />{{ site.city }}</span>
+          <span class="inline-flex items-center gap-1.5"><Clock :size="16" aria-hidden="true" />{{ site.responseTime }}</span>
+        </p>
+      </div>
+
+      <div class="lg:col-span-6">
         <HeroReel />
       </div>
     </div>
   </section>
 </template>
-
-<style scoped>
-.hang {
-  position: relative;
-  isolation: isolate;
-}
-
-.hang::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 50%;
-  z-index: -1;
-  width: 100vw;
-  height: 40%;
-  translate: -50% 0;
-  background: var(--wall);
-}
-</style>
